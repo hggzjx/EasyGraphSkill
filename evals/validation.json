@@ -79,6 +79,8 @@
   "runtime_checks": 28,
   "sdist_sha256": "8a4c063072d317ee00a91ff537ab468684a5135d86b2acaca138d567f6d94733",
   "sha256_excluding_this_file": {
+    "README.md": "4282d62384addba5ee7427d415a87f278370181d79b41c76aa5981ca8a90a5fa",
+    "README.zh-CN.md": "b3b43fad687962974188d857a6ec59af78dd46a17f5e03b9e3c4c69551f7df97",
     "SKILL.md": "1b135e5602b5fae938d560ccb9df26227366aee2c3b269600524aaf892ec62c4",
     "VALIDATION.md": "4574999910b66ae71d0a7a87aee2c3d75e331ba9c5ee393e3781e8c1975bb28e",
     "agents/openai.yaml": "7d6e09cb10a908b1fb43e84b853ddbaeec4073e72b0b0a0d42b9dbf943580f76",
@@ -101,8 +103,7 @@
     "scripts/domain_checks.py": "347d93ac333ebf3364287816c056710cb77060058085ac9073b7b95cd174b13b",
     "scripts/inspect_api.py": "6a37bf195da61b5370ae519281dc95caa191f4380b64aca33fc7e473da53aa12",
     "scripts/interop_checks.py": "697c878f20a0ed06806c4255b921a1015ef2971356a2603ec877305dd1ca2616",
-    "scripts/smoke_check.py": "d1fd90a720ff19fd7dedfe720c763bc77e3193c57efee0d7db7da844550b666c",
-    "skill-card.md": "0aef4f0ffe413bc45f29114d77d37d108c9eb6f514ac91634bc4cd42ab1156bf"
+    "scripts/smoke_check.py": "d1fd90a720ff19fd7dedfe720c763bc77e3193c57efee0d7db7da844550b666c"
   },
   "skill": "easygraph",
   "smoke": {
