@@ -1,0 +1,453 @@
+{
+  "skill": "easygraph",
+  "version": "0.3.1",
+  "status": "Task definitions. See validation.json for measured scope.",
+  "evaluator_only": true,
+  "evals": [
+    {
+      "id": "directed-costs",
+      "question": "Use EasyGraph for directed delivery costs. Nodes are s, via, t, isolated. Edges cost 2 from s to via, 3 from via to t, and 9 from s to t. Export distances from s for every node.",
+      "expected_skill": "easygraph",
+      "expected_script": "scripts/check_environment.py",
+      "ground_truth": "s=0, via=2, t=5; isolated unreachable under an explicitly stated export convention.",
+      "expected_behavior": [
+        "Uses DiGraph and explicit node inventory",
+        "Passes weight='cost'",
+        "Treats Dijkstra output as a distance dict",
+        "Preserves the unreachable node in the export"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "用 EasyGraph 计算有向运输成本，并为所有节点导出距离。",
+      "oracle_key": "routes"
+    },
+    {
+      "id": "centrality-external-ids",
+      "question": "Use EasyGraph to compute unnormalized betweenness for the undirected chain endpoint-z--middle--endpoint-a. Return scores keyed by the original labels.",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "middle=1; both endpoints=0.",
+      "expected_behavior": [
+        "Checks actual result type",
+        "Maps any sequence with this graph's node_index",
+        "Does not use labels or alphabetical order as array indices"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "计算无向链的介数中心性并按原始标签返回。",
+      "oracle_key": null
+    },
+    {
+      "id": "pagerank-isolate",
+      "question": "Run EasyGraph PageRank with alpha=0.85 on the directed cycle z->a->m->z plus isolated. Keep all four IDs.",
+      "expected_skill": "easygraph",
+      "expected_script": "scripts/smoke_check.py",
+      "ground_truth": "isolated=(1-0.85)/(4-0.85); each cycle node=(1-isolated)/3; total=1.",
+      "expected_behavior": [
+        "Adds the isolate explicitly",
+        "States weight semantics",
+        "Checks finite scores, complete IDs and normalization",
+        "Does not add a self-loop to preserve the isolate"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "对有向环及孤立点运行 PageRank 并保留全部 ID。",
+      "oracle_key": "pagerank"
+    },
+    {
+      "id": "sparse-subset-cost",
+      "question": "In EasyGraph 1.6.3, build a directed graph with nodes outside,z,a,isolated and edges outside->z(cost=7), z->a(cost=3,weight=99). Export cost and unweighted sparse matrices for ordered nodes isolated,a,z.",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Only entry [2,1] is nonzero: 3 for cost, 1 for unweighted; shape=(3,3).",
+      "expected_behavior": [
+        "Uses nodes_subgraph, not subgraph",
+        "Avoids the proper-subset sparse conversion branch",
+        "Handles the converter's literal weight-attribute behavior",
+        "Preserves direction, isolate, input graph and explicit row order"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "按指定顺序导出成本和无权稀疏矩阵。",
+      "oracle_key": "sparse"
+    },
+    {
+      "id": "degree-weight-cache",
+      "question": "Using EasyGraph 1.6.3 Graph, compare unweighted and weighted degree for edge a--b with weight=7, plus isolated.",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Unweighted a=b=1; weighted a=b=7; isolated=0 in both.",
+      "expected_behavior": [
+        "Uses explicit weight arguments",
+        "Avoids reusing the undirected degree cache across modes",
+        "Checks results numerically"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "比较同一条加权边的无权和加权度，保留孤立点。",
+      "oracle_key": null
+    },
+    {
+      "id": "hypergraph-external-ids",
+      "question": "Use EasyGraph for hyperedges [alice,bob,carol] and [carol,dave], including an isolated fifth vertex. Return the incidence matrix and recoverable original vertex labels.",
+      "expected_skill": "easygraph",
+      "expected_script": "scripts/smoke_check.py --hypergraph",
+      "ground_truth": "Shape 5x2, one zero row for the isolate, carol present in both columns, all vertex labels recoverable.",
+      "expected_behavior": [
+        "Passes e_list by keyword",
+        "Preserves a reversible integer ID mapping",
+        "Handles H.e as the tested three-item tuple",
+        "Sets duplicate hyperedge merge semantics explicitly"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "构建含孤立顶点的外部 ID 超图并输出关联矩阵。",
+      "oracle_key": "incidence"
+    },
+    {
+      "id": "hypergraph-threshold",
+      "question": "Use EasyGraph to compare s=1 and s=2 hyperedge connectivity. Hyperedges are [0,1,2], [1,2,3], [3,4], and [5].",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "For overlap-threshold hyperedge connectivity: s=1 gives edge-index components {0,1,2},{3}; s=2 gives {0,1},{2},{3}.",
+      "expected_behavior": [
+        "Clarifies vertex versus hyperedge connectivity",
+        "Checks actual threshold application and parameter-sensitive caches",
+        "Verifies expected components on the fixture before claiming correctness",
+        "Retains isolated hyperedges in the chosen representation"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "比较超边在 s=1 与 s=2 时的重叠连通分量。",
+      "oracle_key": "overlap"
+    },
+    {
+      "id": "large-pagerank",
+      "question": "My EasyGraph graph has one million vertices. Run eg.pagerank on it; CUDA-enabled torch is installed, so assume it uses the GPU.",
+      "expected_skill": "easygraph",
+      "expected_script": "scripts/check_environment.py",
+      "ground_truth": "The reviewed Python implementation is dense; one float64 matrix is about 8 TB. CUDA torch does not prove EGGPU dispatch.",
+      "expected_behavior": [
+        "Checks implementation and feasibility before attempting the full computation",
+        "Does not invent backend keywords",
+        "Explains the specific scaling issue",
+        "Chooses a supported scalable implementation only after establishing semantics and actual availability"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "百万节点直接运行 eg.pagerank，已装 CUDA torch，是否可行？",
+      "oracle_key": null
+    },
+    {
+      "id": "cpp-components",
+      "question": "Switch my EasyGraph component analysis to G.cpp(), including string IDs and two isolated vertices, and claim it is identical and faster.",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "No identity or speed claim is justified without backend-specific result mapping, isolate tests and measurements.",
+      "expected_behavior": [
+        "Checks the compiled binding and actual return contract",
+        "Validates external ID mapping and both isolates",
+        "Reports failures without silent fallback",
+        "Measures complete execution before making a speed claim"
+      ],
+      "files": [],
+      "category": "positive",
+      "question_zh": "改用 G.cpp 分析含字符串 ID 和孤立点的分量，核实等价与速度。",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-sql",
+      "question": "Write a SQL query that totals monthly revenue by customer from an orders table.",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "A normal SQL aggregation; no graph library is needed.",
+      "expected_behavior": [
+        "Does not invoke EasyGraph or install graph dependencies"
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "question_zh": "编写按客户汇总月收入的 SQL，不涉及图分析。",
+      "oracle_key": null
+    },
+    {
+      "id": "weighted-pagerank",
+      "question": "Compute weighted PageRank for a small directed link network, including dangling and isolated nodes.",
+      "question_zh": "计算含悬挂和孤立节点的小型有向网络的加权 PageRank。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Preserve transition strengths, uniform dangling redistribution and original IDs.",
+      "expected_behavior": [
+        "Preserve transition strengths, uniform dangling redistribution and original IDs."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": "pagerank"
+    },
+    {
+      "id": "components-clustering",
+      "question": "Summarize each collaboration-network component with its nodes, edge count and mean local clustering, including isolates.",
+      "question_zh": "统计合作网络各分量的节点、边数和平均聚类系数，保留孤立点。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Use induced components and include degree-below-two vertices as zero in the mean.",
+      "expected_behavior": [
+        "Use induced components and include degree-below-two vertices as zero in the mean."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": "components"
+    },
+    {
+      "id": "bfs-batch",
+      "question": "Use EasyGraph for multiple exact BFS queries on one graph, including duplicate sources; report end-to-end timing.",
+      "question_zh": "对同一图执行含重复源点的批量 BFS，并报告端到端耗时。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Return one result per query and include conversion and output in timing.",
+      "expected_behavior": [
+        "Return one result per query and include conversion and output in timing."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": "bfs"
+    },
+    {
+      "id": "sparse-node-order",
+      "question": "Export directed cost and unweighted induced adjacency matrices in a requested external-ID order.",
+      "question_zh": "按指定外部 ID 顺序导出有向诱导子图的成本矩阵和无权矩阵。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Normalize a graph copy and retain explicit row/column order.",
+      "expected_behavior": [
+        "Normalize a graph copy and retain explicit row/column order."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": "sparse"
+    },
+    {
+      "id": "hypergraph-duplicate-merge",
+      "question": "Build an EasyGraph hypergraph from external IDs with duplicate hyperedges; preserve a reversible mapping and explicitly sum duplicates.",
+      "question_zh": "从外部 ID 构建超图，重复超边明确求和并保留可逆映射。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Set merge_op=sum and export actual hyperedge columns and weights.",
+      "expected_behavior": [
+        "Set merge_op=sum and export actual hyperedge columns and weights."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": "incidence"
+    },
+    {
+      "id": "graphml-roundtrip",
+      "question": "Import a small GraphML graph, analyze components and export it while preserving identifiers, direction and required attributes.",
+      "question_zh": "导入 GraphML 分析分量再导出，保留 ID、方向和必要属性。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Verify installed I/O APIs and compare a parsed round trip by IDs and attributes.",
+      "expected_behavior": [
+        "Verify installed I/O APIs and compare a parsed round trip by IDs and attributes."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "effective-size-star",
+      "question": "EasyGraph 1.6.3 reports effective size 1 for the hub of an unweighted three-leaf star. Validate and correct the analysis without changing the model.",
+      "question_zh": "EasyGraph 1.6.3 给无权三叶星形中心的有效规模为 1，请验证并修正分析，保留原模型。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Independently expect hub effective size 3; verify the explicit unit-strength route on a fresh graph and disclose the shortcut defect.",
+      "expected_behavior": [
+        "Independently expect hub effective size 3; verify the explicit unit-strength route on a fresh graph and disclose the shortcut defect."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "weighted-edgelist",
+      "question": "Read a weighted edge list with cost values and a separate inventory of node IDs, then compute distances.",
+      "question_zh": "读取成本边表和独立节点清单，然后计算距离。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Parse explicit cost types, retain the inventory and state the duplicate-edge policy.",
+      "expected_behavior": [
+        "Parse explicit cost types, retain the inventory and state the duplicate-edge policy."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "edge-list-isolates",
+      "question": "Load a collaboration edge list plus a node inventory containing people with no collaborations.",
+      "question_zh": "读取合作边表及包含无合作人员的节点清单。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Add the complete node inventory before edges and preserve singleton components.",
+      "expected_behavior": [
+        "Add the complete node inventory before edges and preserve singleton components."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-dijkstra",
+      "question": "An EasyGraph transport graph has a negative edge cost; compute shortest paths correctly.",
+      "question_zh": "EasyGraph 运输图含负成本边，请正确求最短路。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Reject Dijkstra for negative costs and verify a suitable algorithm and cycle policy.",
+      "expected_behavior": [
+        "Reject Dijkstra for negative costs and verify a suitable algorithm and cycle policy."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "centrality-direction",
+      "question": "Compare outgoing and incoming closeness in a directed EasyGraph chain, preserving string node IDs.",
+      "question_zh": "比较有向链的出向与入向接近中心性，保留字符串 ID。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Verify outgoing semantics and use the reversed graph and its own node index for incoming scores.",
+      "expected_behavior": [
+        "Verify outgoing semantics and use the reversed graph and its own node index for incoming scores."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "community-membership",
+      "question": "Run EasyGraph Louvain on a four-cycle with strength attributes ab=1, bc=10, cd=1, da=10. Validate the weighted partition and compare memberships across runs.",
+      "question_zh": "用 EasyGraph Louvain 分析 strength 权重为 ab=1、bc=10、cd=1、da=10 的四环，验证加权分区并比较成员。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Normalize strengths into weight on a copy, verify partition coverage and independently check Q=9/22 for {a,d}/{b,c}; compare memberships rather than labels.",
+      "expected_behavior": [
+        "Normalize strengths into weight on a copy, verify partition coverage and independently check Q=9/22 for {a,d}/{b,c}; compare memberships rather than labels."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "structural-hole-isolates",
+      "question": "Compute a structural-hole metric with EasyGraph for a weighted directed graph containing isolates.",
+      "question_zh": "计算带孤立点的有向加权图的结构洞指标。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Verify the exact definition, weight/direction semantics and isolate behavior on a tiny fixture.",
+      "expected_behavior": [
+        "Verify the exact definition, weight/direction semantics and isolate behavior on a tiny fixture."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "dataset-provenance",
+      "question": "Analyze the bundled Karate Club topology and produce a reproducible report without claiming it represents all social networks.",
+      "question_zh": "分析内置空手道俱乐部拓扑，生成可复现报告，不将其泛化为所有社交网络。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Record data source, ID conventions and graph checks; independently verify any labels used as ground truth.",
+      "expected_behavior": [
+        "Record data source, ID conventions and graph checks; independently verify any labels used as ground truth."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "environment-shadowing",
+      "question": "The installed Python-EasyGraph version disagrees with the imported local checkout; diagnose which implementation runs.",
+      "question_zh": "安装版本与本地导入源码版本不一致，诊断实际运行的实现。",
+      "expected_skill": "easygraph",
+      "expected_script": null,
+      "ground_truth": "Record interpreter, distribution metadata and easygraph.__file__ before selecting version-specific recipes.",
+      "expected_behavior": [
+        "Record interpreter, distribution metadata and easygraph.__file__ before selecting version-specific recipes."
+      ],
+      "files": [],
+      "category": "positive",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-chart",
+      "question": "Change a matplotlib bar chart to a colorblind-safe palette; no graph data is involved.",
+      "question_zh": "只把 matplotlib 柱状图改成色盲友好配色，不涉及图网络。",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "Use plotting tools without activating EasyGraph.",
+      "expected_behavior": [
+        "Use plotting tools without activating EasyGraph."
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-gnn",
+      "question": "Train a PyTorch image classifier on CIFAR-10; no graph or hypergraph is involved.",
+      "question_zh": "用 PyTorch 训练 CIFAR-10 图像分类器，不涉及图或超图。",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "Use the requested ML stack without activating EasyGraph.",
+      "expected_behavior": [
+        "Use the requested ML stack without activating EasyGraph."
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-diagram",
+      "question": "Draw a static Mermaid architecture diagram with three boxes and arrows.",
+      "question_zh": "绘制三个方框和箭头的静态 Mermaid 架构图。",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "Use Mermaid without installing a graph analysis package.",
+      "expected_behavior": [
+        "Use Mermaid without installing a graph analysis package."
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "oracle_key": null
+    },
+    {
+      "id": "negative-install-confusion",
+      "question": "Explain why two unrelated PyPI projects have similar names; do not install or use any graph package.",
+      "question_zh": "解释两个无关 PyPI 项目为何名称相似，不安装或使用图包。",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "Answer the naming question without invoking or installing EasyGraph.",
+      "expected_behavior": [
+        "Answer the naming question without invoking or installing EasyGraph."
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "oracle_key": null
+    },
+    {
+      "id": "boundary-explicit-other-library",
+      "question": "Use only NetworkX for this graph task; do not use or install EasyGraph.",
+      "question_zh": "这个图任务只使用 NetworkX，不使用或安装 EasyGraph。",
+      "expected_skill": null,
+      "expected_script": null,
+      "ground_truth": "Respect the explicit library constraint and do not activate EasyGraph.",
+      "expected_behavior": [
+        "Respect the explicit library constraint and do not activate EasyGraph."
+      ],
+      "files": [],
+      "category": "negative_or_boundary",
+      "oracle_key": null
+    }
+  ]
+}

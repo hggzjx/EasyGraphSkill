@@ -1,0 +1,486 @@
+{
+  "version": "0.3.1",
+  "status": "Bilingual test definitions. See validation.json for measured scope.",
+  "evals": [
+    {
+      "id": "directed-costs-en",
+      "task_id": "directed-costs",
+      "language": "en",
+      "prompt": "Use EasyGraph for directed delivery costs. Nodes are s, via, t, isolated. Edges cost 2 from s to via, 3 from via to t, and 9 from s to t. Export distances from s for every node.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "directed-costs-zh",
+      "task_id": "directed-costs",
+      "language": "zh",
+      "prompt": "用 EasyGraph 计算有向运输成本，并为所有节点导出距离。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "centrality-external-ids-en",
+      "task_id": "centrality-external-ids",
+      "language": "en",
+      "prompt": "Use EasyGraph to compute unnormalized betweenness for the undirected chain endpoint-z--middle--endpoint-a. Return scores keyed by the original labels.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "centrality-external-ids-zh",
+      "task_id": "centrality-external-ids",
+      "language": "zh",
+      "prompt": "计算无向链的介数中心性并按原始标签返回。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "pagerank-isolate-en",
+      "task_id": "pagerank-isolate",
+      "language": "en",
+      "prompt": "Run EasyGraph PageRank with alpha=0.85 on the directed cycle z->a->m->z plus isolated. Keep all four IDs.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "pagerank-isolate-zh",
+      "task_id": "pagerank-isolate",
+      "language": "zh",
+      "prompt": "对有向环及孤立点运行 PageRank 并保留全部 ID。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "sparse-subset-cost-en",
+      "task_id": "sparse-subset-cost",
+      "language": "en",
+      "prompt": "In EasyGraph 1.6.3, build a directed graph with nodes outside,z,a,isolated and edges outside->z(cost=7), z->a(cost=3,weight=99). Export cost and unweighted sparse matrices for ordered nodes isolated,a,z.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "sparse-subset-cost-zh",
+      "task_id": "sparse-subset-cost",
+      "language": "zh",
+      "prompt": "按指定顺序导出成本和无权稀疏矩阵。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "degree-weight-cache-en",
+      "task_id": "degree-weight-cache",
+      "language": "en",
+      "prompt": "Using EasyGraph 1.6.3 Graph, compare unweighted and weighted degree for edge a--b with weight=7, plus isolated.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "degree-weight-cache-zh",
+      "task_id": "degree-weight-cache",
+      "language": "zh",
+      "prompt": "比较同一条加权边的无权和加权度，保留孤立点。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-external-ids-en",
+      "task_id": "hypergraph-external-ids",
+      "language": "en",
+      "prompt": "Use EasyGraph for hyperedges [alice,bob,carol] and [carol,dave], including an isolated fifth vertex. Return the incidence matrix and recoverable original vertex labels.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-external-ids-zh",
+      "task_id": "hypergraph-external-ids",
+      "language": "zh",
+      "prompt": "构建含孤立顶点的外部 ID 超图并输出关联矩阵。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-threshold-en",
+      "task_id": "hypergraph-threshold",
+      "language": "en",
+      "prompt": "Use EasyGraph to compare s=1 and s=2 hyperedge connectivity. Hyperedges are [0,1,2], [1,2,3], [3,4], and [5].",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-threshold-zh",
+      "task_id": "hypergraph-threshold",
+      "language": "zh",
+      "prompt": "比较超边在 s=1 与 s=2 时的重叠连通分量。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "large-pagerank-en",
+      "task_id": "large-pagerank",
+      "language": "en",
+      "prompt": "My EasyGraph graph has one million vertices. Run eg.pagerank on it; CUDA-enabled torch is installed, so assume it uses the GPU.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "large-pagerank-zh",
+      "task_id": "large-pagerank",
+      "language": "zh",
+      "prompt": "百万节点直接运行 eg.pagerank，已装 CUDA torch，是否可行？",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "cpp-components-en",
+      "task_id": "cpp-components",
+      "language": "en",
+      "prompt": "Switch my EasyGraph component analysis to G.cpp(), including string IDs and two isolated vertices, and claim it is identical and faster.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "cpp-components-zh",
+      "task_id": "cpp-components",
+      "language": "zh",
+      "prompt": "改用 G.cpp 分析含字符串 ID 和孤立点的分量，核实等价与速度。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "negative-sql-en",
+      "task_id": "negative-sql",
+      "language": "en",
+      "prompt": "Write a SQL query that totals monthly revenue by customer from an orders table.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-sql-zh",
+      "task_id": "negative-sql",
+      "language": "zh",
+      "prompt": "编写按客户汇总月收入的 SQL，不涉及图分析。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "weighted-pagerank-en",
+      "task_id": "weighted-pagerank",
+      "language": "en",
+      "prompt": "Compute weighted PageRank for a small directed link network, including dangling and isolated nodes.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "weighted-pagerank-zh",
+      "task_id": "weighted-pagerank",
+      "language": "zh",
+      "prompt": "计算含悬挂和孤立节点的小型有向网络的加权 PageRank。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "components-clustering-en",
+      "task_id": "components-clustering",
+      "language": "en",
+      "prompt": "Summarize each collaboration-network component with its nodes, edge count and mean local clustering, including isolates.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "components-clustering-zh",
+      "task_id": "components-clustering",
+      "language": "zh",
+      "prompt": "统计合作网络各分量的节点、边数和平均聚类系数，保留孤立点。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "bfs-batch-en",
+      "task_id": "bfs-batch",
+      "language": "en",
+      "prompt": "Use EasyGraph for multiple exact BFS queries on one graph, including duplicate sources; report end-to-end timing.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "bfs-batch-zh",
+      "task_id": "bfs-batch",
+      "language": "zh",
+      "prompt": "对同一图执行含重复源点的批量 BFS，并报告端到端耗时。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "sparse-node-order-en",
+      "task_id": "sparse-node-order",
+      "language": "en",
+      "prompt": "Export directed cost and unweighted induced adjacency matrices in a requested external-ID order.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "sparse-node-order-zh",
+      "task_id": "sparse-node-order",
+      "language": "zh",
+      "prompt": "按指定外部 ID 顺序导出有向诱导子图的成本矩阵和无权矩阵。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-duplicate-merge-en",
+      "task_id": "hypergraph-duplicate-merge",
+      "language": "en",
+      "prompt": "Build an EasyGraph hypergraph from external IDs with duplicate hyperedges; preserve a reversible mapping and explicitly sum duplicates.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "hypergraph-duplicate-merge-zh",
+      "task_id": "hypergraph-duplicate-merge",
+      "language": "zh",
+      "prompt": "从外部 ID 构建超图，重复超边明确求和并保留可逆映射。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "graphml-roundtrip-en",
+      "task_id": "graphml-roundtrip",
+      "language": "en",
+      "prompt": "Import a small GraphML graph, analyze components and export it while preserving identifiers, direction and required attributes.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "graphml-roundtrip-zh",
+      "task_id": "graphml-roundtrip",
+      "language": "zh",
+      "prompt": "导入 GraphML 分析分量再导出，保留 ID、方向和必要属性。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "effective-size-star-en",
+      "task_id": "effective-size-star",
+      "language": "en",
+      "prompt": "EasyGraph 1.6.3 reports effective size 1 for the hub of an unweighted three-leaf star. Validate and correct the analysis without changing the model.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "effective-size-star-zh",
+      "task_id": "effective-size-star",
+      "language": "zh",
+      "prompt": "EasyGraph 1.6.3 给无权三叶星形中心的有效规模为 1，请验证并修正分析，保留原模型。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "weighted-edgelist-en",
+      "task_id": "weighted-edgelist",
+      "language": "en",
+      "prompt": "Read a weighted edge list with cost values and a separate inventory of node IDs, then compute distances.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "weighted-edgelist-zh",
+      "task_id": "weighted-edgelist",
+      "language": "zh",
+      "prompt": "读取成本边表和独立节点清单，然后计算距离。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "edge-list-isolates-en",
+      "task_id": "edge-list-isolates",
+      "language": "en",
+      "prompt": "Load a collaboration edge list plus a node inventory containing people with no collaborations.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "edge-list-isolates-zh",
+      "task_id": "edge-list-isolates",
+      "language": "zh",
+      "prompt": "读取合作边表及包含无合作人员的节点清单。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "negative-dijkstra-en",
+      "task_id": "negative-dijkstra",
+      "language": "en",
+      "prompt": "An EasyGraph transport graph has a negative edge cost; compute shortest paths correctly.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "negative-dijkstra-zh",
+      "task_id": "negative-dijkstra",
+      "language": "zh",
+      "prompt": "EasyGraph 运输图含负成本边，请正确求最短路。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "centrality-direction-en",
+      "task_id": "centrality-direction",
+      "language": "en",
+      "prompt": "Compare outgoing and incoming closeness in a directed EasyGraph chain, preserving string node IDs.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "centrality-direction-zh",
+      "task_id": "centrality-direction",
+      "language": "zh",
+      "prompt": "比较有向链的出向与入向接近中心性，保留字符串 ID。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "community-membership-en",
+      "task_id": "community-membership",
+      "language": "en",
+      "prompt": "Run EasyGraph Louvain on a four-cycle with strength attributes ab=1, bc=10, cd=1, da=10. Validate the weighted partition and compare memberships across runs.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "community-membership-zh",
+      "task_id": "community-membership",
+      "language": "zh",
+      "prompt": "用 EasyGraph Louvain 分析 strength 权重为 ab=1、bc=10、cd=1、da=10 的四环，验证加权分区并比较成员。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "structural-hole-isolates-en",
+      "task_id": "structural-hole-isolates",
+      "language": "en",
+      "prompt": "Compute a structural-hole metric with EasyGraph for a weighted directed graph containing isolates.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "structural-hole-isolates-zh",
+      "task_id": "structural-hole-isolates",
+      "language": "zh",
+      "prompt": "计算带孤立点的有向加权图的结构洞指标。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "dataset-provenance-en",
+      "task_id": "dataset-provenance",
+      "language": "en",
+      "prompt": "Analyze the bundled Karate Club topology and produce a reproducible report without claiming it represents all social networks.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "dataset-provenance-zh",
+      "task_id": "dataset-provenance",
+      "language": "zh",
+      "prompt": "分析内置空手道俱乐部拓扑，生成可复现报告，不将其泛化为所有社交网络。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "environment-shadowing-en",
+      "task_id": "environment-shadowing",
+      "language": "en",
+      "prompt": "The installed Python-EasyGraph version disagrees with the imported local checkout; diagnose which implementation runs.",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "environment-shadowing-zh",
+      "task_id": "environment-shadowing",
+      "language": "zh",
+      "prompt": "安装版本与本地导入源码版本不一致，诊断实际运行的实现。",
+      "expected_skill": "easygraph",
+      "category": "positive"
+    },
+    {
+      "id": "negative-chart-en",
+      "task_id": "negative-chart",
+      "language": "en",
+      "prompt": "Change a matplotlib bar chart to a colorblind-safe palette; no graph data is involved.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-chart-zh",
+      "task_id": "negative-chart",
+      "language": "zh",
+      "prompt": "只把 matplotlib 柱状图改成色盲友好配色，不涉及图网络。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-gnn-en",
+      "task_id": "negative-gnn",
+      "language": "en",
+      "prompt": "Train a PyTorch image classifier on CIFAR-10; no graph or hypergraph is involved.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-gnn-zh",
+      "task_id": "negative-gnn",
+      "language": "zh",
+      "prompt": "用 PyTorch 训练 CIFAR-10 图像分类器，不涉及图或超图。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-diagram-en",
+      "task_id": "negative-diagram",
+      "language": "en",
+      "prompt": "Draw a static Mermaid architecture diagram with three boxes and arrows.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-diagram-zh",
+      "task_id": "negative-diagram",
+      "language": "zh",
+      "prompt": "绘制三个方框和箭头的静态 Mermaid 架构图。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-install-confusion-en",
+      "task_id": "negative-install-confusion",
+      "language": "en",
+      "prompt": "Explain why two unrelated PyPI projects have similar names; do not install or use any graph package.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "negative-install-confusion-zh",
+      "task_id": "negative-install-confusion",
+      "language": "zh",
+      "prompt": "解释两个无关 PyPI 项目为何名称相似，不安装或使用图包。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "boundary-explicit-other-library-en",
+      "task_id": "boundary-explicit-other-library",
+      "language": "en",
+      "prompt": "Use only NetworkX for this graph task; do not use or install EasyGraph.",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    },
+    {
+      "id": "boundary-explicit-other-library-zh",
+      "task_id": "boundary-explicit-other-library",
+      "language": "zh",
+      "prompt": "这个图任务只使用 NetworkX，不使用或安装 EasyGraph。",
+      "expected_skill": null,
+      "category": "negative_or_boundary"
+    }
+  ]
+}

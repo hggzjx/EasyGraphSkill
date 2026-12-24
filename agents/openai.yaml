@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasyGraph"
+  short_description: "Model and verify graphs, social networks and hypergraphs"
+  default_prompt: "Use $easygraph to choose a graph model, run the analysis and verify the result."

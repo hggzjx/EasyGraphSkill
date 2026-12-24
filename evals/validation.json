@@ -1,0 +1,118 @@
+{
+  "baseline_zip_sha256": "bac65c53869a507bfce26deb43fdd6b7f0499624a0ddfb246ac50f10f60a5bf8",
+  "companion": "easygraph-0.3.0-validation.zip",
+  "deliberate_defects_rejected": 20,
+  "environment": {
+    "compiled_loaded": true,
+    "distribution_path_matches": true,
+    "name": "environment",
+    "packages": {
+      "Python-EasyGraph": "1.6.3",
+      "gensim": "4.3.3",
+      "matplotlib": "3.9.2",
+      "networkx": "3.6.1",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "torch": "2.3.0+cu121"
+    },
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.35",
+    "python": "3.11.16",
+    "status": "pass"
+  },
+  "evidence": {
+    "claims": 127,
+    "conflicts": 23,
+    "references": {
+      "book": 1,
+      "doc": 11,
+      "paper": 15
+    },
+    "topics": 13,
+    "types": {
+      "api": 35,
+      "deviation": 17,
+      "limitation": 20,
+      "observation": 18,
+      "recommendation": 25,
+      "theory": 12
+    },
+    "unique_tests": 29,
+    "with_implementation": 112,
+    "with_local_checks": 91,
+    "with_primary_work": 29,
+    "with_upstream_test": 23
+  },
+  "examples": 24,
+  "exercise_final_outputs": 12,
+  "exercise_route_matches": 12,
+  "exercise_scope": "Two small development exercises with the same 12 tasks, solutions and reference selection. No first-pass or deployment estimate.",
+  "independently_reviewed": 127,
+  "limits": [
+    "Only the named platform and build",
+    "No EGGPU or distributed test",
+    "No training-quality claim",
+    "One upstream lxml writer test skipped"
+  ],
+  "linked_tests": {
+    "pass": 26,
+    "skip": 1,
+    "unrun": 2
+  },
+  "numerical_cases": 90,
+  "official_tests": {
+    "error": 0,
+    "fail": 0,
+    "indexed": 688,
+    "pass": 286,
+    "selected": 287,
+    "skip": 1
+  },
+  "patch_scope": "English skill selection description and release metadata. All original measurements and the verification date refer to 0.3.0. No new model inference or automatic selection evaluation.",
+  "probes": 12,
+  "qwen": {
+    "formal_max": 5223,
+    "model": "Qwen2.5-3B-Instruct",
+    "new_inference": false,
+    "single_topic_max": 5143,
+    "tokenizer_only": true
+  },
+  "runtime_checks": 28,
+  "sdist_sha256": "8a4c063072d317ee00a91ff537ab468684a5135d86b2acaca138d567f6d94733",
+  "sha256_excluding_this_file": {
+    "SKILL.md": "1b135e5602b5fae938d560ccb9df26227366aee2c3b269600524aaf892ec62c4",
+    "VALIDATION.md": "4574999910b66ae71d0a7a87aee2c3d75e331ba9c5ee393e3781e8c1975bb28e",
+    "agents/openai.yaml": "7d6e09cb10a908b1fb43e84b853ddbaeec4073e72b0b0a0d42b9dbf943580f76",
+    "evals/evals.json": "84e32840bbb799ff1153746bdb78a90993fddfd1588d365367fc987972075965",
+    "evals/trigger-evals.json": "39abf0992479ebc41f791450957371fef7b44bcf1c6c141fb4f845a3c86da8a7",
+    "references/algorithm-selection.md": "2bb68896589d37dd7b5d5bc4ab6a0adb814a9294e209c5adb1cf05612bd3399a",
+    "references/community-detection.md": "ef90243ff3dfd0255719fba81e6dce15889dffa0275c6272756be4ccb6bb16b8",
+    "references/data-interop.md": "b5b3baaee891318b304c37352855948737f09cbb5e4b490302da5f55df3bade4",
+    "references/execution.md": "6b29d515fef339f4b44d0e3d696d7a231743e964ec81f86bc2f138f21c2dc193",
+    "references/graph-analysis.md": "2de8de802f84e18bf2be5c873498c97252947d1cb71508577e8bb686f51e9901",
+    "references/graph-learning.md": "e9f6212fda6f397c03408abc28f33154769f6d2715bd8c597091a78a92882a12",
+    "references/hypergraphs.md": "d94130024fe72dc83cb74347de96e8d0218adfcec0329bfccb2a3914b6549983",
+    "references/modeling-guide.md": "a9ee379071ed88391bdba68960fa7bb829492b11f326b3a5d71a2d22290360fa",
+    "references/social-network-analysis.md": "0d4f0aff1c9d75b853aabf700bd1246af4a48bd8cd93899ac1a83ab402d7bb37",
+    "references/sources-and-versions.md": "4260241212c34fcea353309276d9c0bfbf4d7361be5cbcc7128b43a0b346fa24",
+    "references/structural-holes.md": "bb5fcafac75411431b4cc95d09df52fb0f022936137381eb454d70fa66086c67",
+    "references/troubleshooting.md": "469e9164c253e43a67c1c53b0e818615d80705e1d1269f2d79fd6657e2646c26",
+    "references/visualization.md": "bad005480a351a018d277255795a3474b1c57d1b2b568d8d9c99e30e0448843e",
+    "scripts/check_environment.py": "3a1cb9d2583cbe7d51c445213d0ad6c88c8b85e2d2c77761eea0e6523a6c3758",
+    "scripts/domain_checks.py": "347d93ac333ebf3364287816c056710cb77060058085ac9073b7b95cd174b13b",
+    "scripts/inspect_api.py": "6a37bf195da61b5370ae519281dc95caa191f4380b64aca33fc7e473da53aa12",
+    "scripts/interop_checks.py": "697c878f20a0ed06806c4255b921a1015ef2971356a2603ec877305dd1ca2616",
+    "scripts/smoke_check.py": "d1fd90a720ff19fd7dedfe720c763bc77e3193c57efee0d7db7da844550b666c",
+    "skill-card.md": "0aef4f0ffe413bc45f29114d77d37d108c9eb6f514ac91634bc4cd42ab1156bf"
+  },
+  "skill": "easygraph",
+  "smoke": {
+    "known_deviation": 7,
+    "pass": 32
+  },
+  "targeted_probes": 9,
+  "tested_distribution": "Python-EasyGraph==1.6.3",
+  "validation_source_version": "0.3.0",
+  "verified_date": "2026-12-16",
+  "version": "0.3.1",
+  "wheel_sha256": "3830d20534219130386dd5e9fae855ddcfe9ad991f27c95ee8da6652061645a7"
+}
